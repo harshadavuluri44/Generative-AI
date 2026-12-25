@@ -30,28 +30,38 @@ RULE = Color(0.122, 0.306, 0.475)
 OUT = sys.argv[1] if len(sys.argv) > 1 else "Harsha_Resume_AI_Engineer.pdf"
 SCALE = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0
 
-BODY = 10 * SCALE
-LEAD = 11.6 * SCALE
+BODY = 10.5 * SCALE
+LEAD = 14 * SCALE  # roomier line height for readability
 
-name_style = ParagraphStyle("name", fontName="Arial-B", fontSize=18, leading=21, alignment=TA_CENTER, textColor=NAVY)
-contact_style = ParagraphStyle("contact", fontName="TNR", fontSize=10, leading=12, alignment=TA_CENTER)
-section_style = ParagraphStyle("section", fontName="TNR-B", fontSize=11.5, leading=13, spaceBefore=4 * SCALE)
-body_style = ParagraphStyle("body", fontName="TNR", fontSize=BODY, leading=LEAD, alignment=TA_JUSTIFY)
-skill_style = ParagraphStyle("skill", fontName="TNR", fontSize=BODY, leading=LEAD, textColor=SKILL, leftIndent=0, alignment=TA_JUSTIFY)
+name_style = ParagraphStyle(
+    "name", fontName="Arial-B", fontSize=20, leading=24, alignment=TA_CENTER, textColor=NAVY, spaceAfter=4,
+)
+contact_style = ParagraphStyle("contact", fontName="TNR", fontSize=10, leading=14, alignment=TA_CENTER, spaceAfter=2)
+section_style = ParagraphStyle(
+    "section", fontName="TNR-B", fontSize=11.5, leading=15, spaceBefore=12 * SCALE, spaceAfter=2,
+)
+body_style = ParagraphStyle(
+    "body", fontName="TNR", fontSize=BODY, leading=LEAD, alignment=TA_JUSTIFY, spaceAfter=4,
+)
+skill_style = ParagraphStyle(
+    "skill", fontName="TNR", fontSize=BODY, leading=LEAD, textColor=SKILL,
+    leftIndent=0, alignment=TA_JUSTIFY, spaceAfter=5 * SCALE,
+)
 bullet_style = ParagraphStyle(
     "bullet", fontName="TNR", fontSize=BODY, leading=LEAD, textColor=NAVY, alignment=TA_JUSTIFY,
-    leftIndent=20, bulletIndent=4, bulletFontName="TNR", bulletFontSize=BODY, spaceAfter=0.6 * SCALE,
+    leftIndent=20, bulletIndent=4, bulletFontName="TNR", bulletFontSize=BODY,
+    spaceBefore=1, spaceAfter=5 * SCALE,
 )
-role_left = ParagraphStyle("role_l", fontName="TNR-B", fontSize=11, leading=13)
-role_right = ParagraphStyle("role_r", fontName="TNR-I", fontSize=9.5, leading=13, alignment=TA_RIGHT)
-project_style = ParagraphStyle("project", fontName="TNR-I", fontSize=BODY, leading=LEAD, spaceAfter=1)
+role_left = ParagraphStyle("role_l", fontName="TNR-B", fontSize=11, leading=14)
+role_right = ParagraphStyle("role_r", fontName="TNR-I", fontSize=9.5, leading=14, alignment=TA_RIGHT)
+project_style = ParagraphStyle("project", fontName="TNR-I", fontSize=BODY, leading=LEAD, spaceBefore=2, spaceAfter=4)
 
 story = []
 
 
 def section(title):
     story.append(Paragraph(title, section_style))
-    story.append(HRFlowable(width="100%", thickness=1, color=RULE, spaceBefore=1, spaceAfter=3 * SCALE))
+    story.append(HRFlowable(width="100%", thickness=1, color=RULE, spaceBefore=2, spaceAfter=8))
 
 
 def role(org, title, where_when, project=None):
@@ -61,7 +71,7 @@ def role(org, title, where_when, project=None):
     )
     t.setStyle(TableStyle([
         ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-        ("TOPPADDING", (0, 0), (-1, -1), 3 * SCALE), ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+        ("TOPPADDING", (0, 0), (-1, -1), 10 * SCALE), ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
         ("VALIGN", (0, 0), (-1, -1), "BOTTOM"),
     ]))
     story.append(t)
@@ -75,11 +85,12 @@ def bullets(items):
 
 
 story.append(Paragraph("MANO HARSHA DAVULURI", name_style))
-story.append(Spacer(1, 3))
+story.append(Spacer(1, 6))
 story.append(Paragraph(
     "+91 9390003039 | manoharsha44@gmail.com | www.linkedin.com/in/mano-harsha-davuluri | Bengaluru, India",
     contact_style,
 ))
+story.append(Spacer(1, 4))
 
 section("PROFESSIONAL SUMMARY")
 story.append(Paragraph(
@@ -143,16 +154,19 @@ bullets([
 
 role("Epsilon (Publicis Groupe)", "Software Engineer I \u2013 Data &amp; ML", "Bengaluru, India | Aug 2023 \u2013 Dec 2025")
 bullets([
-    "Designed a comprehensive Data Quality framework for the Prospect project, featuring automated discrepancy "
-    "detection and real-time alerting mechanisms to ensure data integrity and compliance.",
-    "Constructed scalable ETL/ELT data solutions processing over 150+ billion records daily into data lakes and "
-    "warehouses using Spark, and trained ML models that enhanced decision-making, driving a 25% boost in quarterly revenue.",
-    "Optimized and tuned Spark jobs for large-scale datasets (30+ TB), applying performance best practices and "
-    "reducing infrastructure costs by 46%.",
-    "Partnered with cross-functional teams to define data governance standards and set up CI/CD pipelines for "
-    "data workflows.",
-    "Owned end-to-end data pipelines spanning ingestion, extract-transform-load processes, data archiving, "
-    "warehousing and recurring reporting using Apache Spark on Databricks Delta tables.",
+    "Designed and implemented comprehensive <b>Data Quality</b> framework for <b>Prospect</b> project, incorporating "
+    "automated discrepancy detection and real-time alerting mechanisms to ensure data integrity and compliance.",
+    "Constructed scalable <b>ETL/ELT</b> data solutions processing <b>150+ billion records daily</b> into data lakes "
+    "and warehouses using <b>Spark</b>; developed ML models enhancing decision-making and resulting in a "
+    "<b>25% boost in quarterly revenue</b>.",
+    "Optimized and tuned Spark jobs for large-scale datasets (<b>30+ TB</b>), implementing performance best practices "
+    "and reducing infrastructure costs by <b>46%</b>.",
+    "Collaborated with cross-functional teams to establish data governance standards and implement "
+    "<b>CI/CD pipelines</b> for automated data processing workflows.",
+    "Built end-to-end data pipelines encompassing ingestion, ETL, data archiving, warehousing, and reporting "
+    "automation using <b>Apache Spark</b> on <b>Databricks Delta</b> tables.",
+    "Collaborated with solution architects and business stakeholders to design and implement complex ML models for "
+    "predictive analytics and BI solutions.",
 ])
 
 section("CERTIFICATIONS")
@@ -166,10 +180,11 @@ story.append(Paragraph(
     "National Institute of Technology (NIT) Karnataka <font name='TNR-I' size='9.5'>| Aug 2019 - May 2023</font>",
     role_left,
 ))
+story.append(Spacer(1, 4))
 story.append(Paragraph("Bachelor of Technology | Surathkal, Karnataka", body_style))
 
 doc = SimpleDocTemplate(
-    OUT, pagesize=letter, leftMargin=28, rightMargin=34, topMargin=10, bottomMargin=10,
+    OUT, pagesize=letter, leftMargin=40, rightMargin=40, topMargin=36, bottomMargin=36,
     title="Mano Harsha Davuluri - Resume", author="Mano Harsha Davuluri",
 )
 doc.build(story)
