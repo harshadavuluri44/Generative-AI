@@ -36,6 +36,7 @@ LEAD = 14 * SCALE  # roomier line height for readability
 name_style = ParagraphStyle(
     "name", fontName="Arial-B", fontSize=20, leading=24, alignment=TA_CENTER, textColor=NAVY, spaceAfter=4,
 )
+LINK = HexColor("#0563C1")
 contact_style = ParagraphStyle("contact", fontName="TNR", fontSize=10, leading=14, alignment=TA_CENTER, spaceAfter=2)
 section_style = ParagraphStyle(
     "section", fontName="TNR-B", fontSize=11.5, leading=15, spaceBefore=12 * SCALE, spaceAfter=2,
@@ -86,8 +87,10 @@ def bullets(items):
 
 story.append(Paragraph("MANO HARSHA DAVULURI", name_style))
 story.append(Spacer(1, 6))
+LINKEDIN_URL = "https://www.linkedin.com/in/mano-harsha-davuluri"
+li_link = f'<a href="{LINKEDIN_URL}" color="{LINK.hexval()}">linkedin.com/in/mano-harsha-davuluri</a>'
 story.append(Paragraph(
-    "+91 9390003039 | manoharsha44@gmail.com | www.linkedin.com/in/mano-harsha-davuluri | Bengaluru, India",
+    f"+91 9390003039 | manoharsha44@gmail.com | {li_link} | Bengaluru, India",
     contact_style,
 ))
 story.append(Spacer(1, 4))
@@ -106,14 +109,14 @@ story.append(Paragraph(
 section("TECHNICAL SKILLS")
 skills = [
     ("Generative AI &amp; Agents",
-     "Agentic AI, Multi-agent Systems (Agent-to-Agent), Retrieval-Augmented Generation (RAG), MCP (FastMCP), "
+     "Agentic AI, Multi-agent Systems (Agent-to-Agent), Retrieval-Augmented Generation (RAG), GraphRAG, MCP (FastMCP), "
      "LangChain, LangGraph, OpenAI API, LLMs (Anthropic Claude, Meta Llama), Prompt Engineering, "
      "Guardrails, Embeddings, Vector Database (Databricks Vector Search), Hybrid Search (pgvector HNSW, RRF), Machine Learning."),
     ("LLMOps &amp; AI Platforms",
      "MLflow 3 (Tracing, LLM Judges), Model Serving, AI Gateway (Routing, Fallbacks), Databricks Apps, "
      "AI Tools (Claude Code, Cursor)."),
     ("Cloud, Platforms &amp; Databases",
-     "Databricks (Unity Catalog, Lakebase, Delta Lake, SQL Warehouses), AWS (S3, Lambda, EKS/Kubernetes, CloudWatch), "
+     "Databricks (Unity Catalog, Lakebase, Delta Lake, SQL Warehouses), AWS (Bedrock, S3, Lambda, API Gateway, ECR, EKS/Kubernetes, CloudWatch), "
      "PostgreSQL."),
     ("Data Engineering",
      "Apache Spark, PySpark, Spark SQL, Delta Lake, Brickflow, SparkExpectations, DBT, Informatica CDGC."),
@@ -126,8 +129,8 @@ for label, value in skills:
     story.append(Paragraph(f"<b>{label}:</b> {value}", skill_style))
 
 section("PROFESSIONAL EXPERIENCE")
-role("Nike", "Software Engineer II \u2013 AI", "Bengaluru, India | Jan 2026 \u2013 Present",
-     project="Compass AI \u2013 Agentic chatbot for Nike\u2019s enterprise data catalog")
+role("NIKE", "Software Engineer II \u2013 AI", "Bengaluru, India | Jan 2026 \u2013 Present",
+     project="Compass AI \u2013 Agentic chatbot for Nike\u2019s enterprise metadata catalog")
 bullets([
     "Developed an <b>MCP (Model Context Protocol)</b> server on Databricks Apps for a <b>LangChain AI agent harness</b> "
     "powered by <b>Claude Sonnet 4.5 (Anthropic)</b>, growing it to <b>12 LLM-callable tools</b>, incl. a <b>multi-agent</b> "
@@ -152,7 +155,7 @@ bullets([
     "<b>90% test coverage</b> gate.",
 ])
 
-role("Epsilon (Publicis Groupe)", "Software Engineer I \u2013 Data &amp; ML", "Bengaluru, India | Aug 2023 \u2013 Dec 2025")
+role("EPSILON (Publicis Groupe)", "Software Engineer I \u2013 Data &amp; ML", "Bengaluru, India | Aug 2023 \u2013 Dec 2025")
 bullets([
     "Designed and implemented comprehensive <b>Data Quality</b> framework for <b>Prospect</b> project, incorporating "
     "automated discrepancy detection and real-time alerting mechanisms to ensure data integrity and compliance.",
