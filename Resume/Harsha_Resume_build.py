@@ -34,10 +34,10 @@ BODY = 10.5 * SCALE
 LEAD = 14 * SCALE  # roomier line height for readability
 
 name_style = ParagraphStyle(
-    "name", fontName="Arial-B", fontSize=20, leading=24, alignment=TA_CENTER, textColor=NAVY, spaceAfter=4,
+    "name", fontName="Arial-B", fontSize=20, leading=22, alignment=TA_CENTER, textColor=NAVY, spaceAfter=0,
 )
 LINK = HexColor("#0563C1")
-contact_style = ParagraphStyle("contact", fontName="TNR", fontSize=10, leading=14, alignment=TA_CENTER, spaceAfter=2)
+contact_style = ParagraphStyle("contact", fontName="TNR", fontSize=10, leading=12, alignment=TA_CENTER, spaceBefore=0, spaceAfter=2)
 section_style = ParagraphStyle(
     "section", fontName="TNR-B", fontSize=11.5, leading=15, spaceBefore=12 * SCALE, spaceAfter=2,
 )
@@ -86,7 +86,7 @@ def bullets(items):
 
 
 story.append(Paragraph("MANO HARSHA DAVULURI", name_style))
-story.append(Spacer(1, 6))
+story.append(Spacer(1, 2))
 LINKEDIN_URL = "https://www.linkedin.com/in/mano-harsha-davuluri"
 li_link = f'<a href="{LINKEDIN_URL}" color="{LINK.hexval()}">linkedin.com/in/mano-harsha-davuluri</a>'
 story.append(Paragraph(
@@ -97,12 +97,12 @@ story.append(Spacer(1, 4))
 
 section("PROFESSIONAL SUMMARY")
 story.append(Paragraph(
-    "Results-driven <b>NITian</b> and <b>AI &amp; Data Engineer</b> with 3+ years of experience building production "
-    "Generative AI applications and scalable data platforms. Specializes in agentic AI (MCP, LLM tool-calling, RAG "
-    "with vector search), LLMOps with MLflow, and FastAPI services on Databricks, with a strong foundation in Spark, "
-    "AWS, data lakes, and ETL pipelines. Architected and launched an enterprise conversational AI assistant that "
-    "enables natural-language data discovery across data assets, products, and domains. Proven track record of "
-    "leading cross-functional teams and driving AI-led innovation with data governance at enterprise scale.",
+    "AI Engineer with 3+ years delivering production Generative and Agentic AI systems. Led "
+    "<b>Compass AI</b>, an enterprise metadata assistant serving <b>850+ monthly active users</b> with natural-language "
+    "discovery across <b>1M+ catalog assets</b>, built on MCP, LangChain/LangGraph, hybrid RAG, and FastAPI on "
+    "Databricks. Strong LLMOps practice: MLflow 3 tracing, LLM-as-judge evaluation, AI Gateway routing, and prompt "
+    "caching that cut LLM cost <b>23%</b>. Databricks Certified Generative AI Engineer; background in large-scale "
+    "Spark data platforms.",
     body_style,
 ))
 
@@ -118,56 +118,56 @@ skills = [
     ("Cloud, Platforms &amp; Databases",
      "Databricks (Unity Catalog, Lakebase, Delta Lake, SQL Warehouses), AWS (Bedrock, S3, Lambda, API Gateway, ECR, EKS/Kubernetes, CloudWatch), "
      "PostgreSQL."),
-    ("Data Engineering",
-     "Apache Spark, PySpark, Spark SQL, Delta Lake, Brickflow, SparkExpectations, DBT, Informatica CDGC."),
-    ("Data Modeling",
-     "Dimensional Modeling, Star/Snowflake Schema, SCD Type 1/2, Medallion, Lakehouse, Data Governance."),
+    ("Data Engineering &amp; Modeling",
+     "Apache Spark, PySpark, Spark SQL, Delta Lake, SparkExpectations, DBT. "
+     "Dimensional Modeling, Star/Snowflake Schema, SCD, Medallion, Lakehouse, Data Governance."),
     ("Programming &amp; DevOps",
      "Python, SQL, FastAPI Microservices, Pydantic, Git, Docker, Jenkins CI/CD, OAuth 2.0 (Okta, M2M)."),
 ]
 for label, value in skills:
-    story.append(Paragraph(f"<b>{label}:</b> {value}", skill_style))
+    if label:
+        story.append(Paragraph(f"<b>{label}:</b> {value}", skill_style))
+    else:
+        story.append(Paragraph(value, skill_style))
 
 section("PROFESSIONAL EXPERIENCE")
 role("NIKE", "Software Engineer II \u2013 AI", "Bengaluru, India | Jan 2026 \u2013 Present",
      project="Compass AI \u2013 Agentic chatbot for Nike\u2019s enterprise metadata catalog")
 bullets([
-    "Developed an <b>MCP (Model Context Protocol)</b> server on Databricks Apps for a <b>LangChain AI agent harness</b> "
-    "powered by <b>Claude Sonnet 4.5 (Anthropic)</b>, growing it to <b>12 LLM-callable tools</b>, incl. a <b>multi-agent</b> "
-    "(agent-to-agent) tool calling Nike\u2019s AirTalk chatbot on the user\u2019s behalf via <b>Okta OAuth</b>, and tools "
-    "for AI-proposed data products, docs lookup, and catalog stats.",
-    "Created retrieval tools over <b>Lakebase (Postgres)</b> with <b>hybrid semantic search</b> (pgvector + "
-    "full-text via <b>Reciprocal Rank Fusion</b>) and safe SQL access; replaced an external REST API with direct "
-    "table queries, removing a network hop and its auth.",
-    "Instrumented end-to-end <b>observability</b> with <b>MLflow 3 tracing</b>, propagating request/session IDs from FastAPI to the MCP server "
-    "via HTTP headers to group each multi-turn chat into one session, scored by <b>LLM-as-a-judge</b> evaluators "
-    "(completeness, role adherence, tool-call efficiency, user frustration) with time-to-first-token monitoring.",
-    "Configured <b>Databricks AI Gateway</b> with weighted <b>traffic splitting</b> (70% Claude Sonnet 4.6, 30% Claude "
-    "Opus 5.5) and session-sticky routing, plus an automatic <b>fallback</b> to Llama 3.3 70B for high availability; "
-    "added Anthropic <b>prompt caching</b> to cut token cost and latency.",
-    "Crafted the agent\u2019s <b>system prompt and guardrails</b>: scope restriction to Nike metadata, "
-    "non-disclosure of internals, correct bot identity, and accurate deep links to products, assets, and metrics.",
-    "Productionized the MCP server across <b>dev/QA/prod</b> with <b>Jenkins CI/CD</b>, per-env config, "
-    "<b>service-principal OAuth M2M</b>, and Cerberus secrets; retired a legacy MCP server and scheduled "
-    "access-scope and vector index refresh jobs.",
-    "Shipped <b>FastAPI</b> chatbot features: chat-history APIs (sessions, timestamped recent queries, per-session "
-    "limits), a live health endpoint for UI \u201cOnline\u201d status, and resilient ServiceNow ticketing, at a "
-    "<b>90% test coverage</b> gate.",
+    "Shipped production MCP (Model Context Protocol) server on Databricks Apps for a LangChain agent harness with "
+    "12 LLM-callable tools, including multi-agent (agent-to-agent) invocation of Nike\u2019s AirTalk via Okta OAuth, "
+    "plus tools for AI-proposed data products, docs lookup, and catalog stats, supporting <b>850+ monthly users</b> "
+    "across <b>1M+ metadata assets</b>.",
+    "Built hybrid RAG over Lakebase (Postgres) (pgvector + full-text, Reciprocal Rank Fusion) with governed SQL "
+    "access; replaced an external REST API with direct table queries, delivering <b>38% higher retrieval relevance</b> "
+    "(LLM-judge evals) and <b>~40% lower p95 latency</b> vs the prior vector-only path.",
+    "Instrumented end-to-end LLMOps with MLflow 3 tracing (<b>18,000+</b> multi-turn sessions), propagating "
+    "request/session IDs from FastAPI to MCP via HTTP headers; automated LLM-as-a-judge scoring (completeness, role "
+    "adherence, tool-call efficiency, user frustration) and TTFT monitoring.",
+    "Configured Databricks AI Gateway with weighted routing, session-sticky traffic, and Llama 3.3 70B fallback for "
+    "HA; applied Anthropic prompt caching, cutting LLM spend <b>23%</b> and time-to-first-token <b>31%</b> on cache hits.",
+    "Crafted enterprise guardrails and system prompts: Nike-metadata scope, non-disclosure of internals, correct bot "
+    "identity, and accurate deep links to products, assets, and metrics.",
+    "Productionized MCP across dev/QA/prod with Jenkins CI/CD, per-environment config, service-principal OAuth M2M, "
+    "and Cerberus secrets; retired a legacy MCP stack, scheduling access-scope and vector index refresh jobs on a "
+    "single supported platform.",
+    "Delivered FastAPI chat APIs for session chat history, live health for UI \u201cOnline\u201d status, and resilient "
+    "ServiceNow escalation, with <b>90%</b> unit-test coverage for reliable enterprise chat operations.",
 ])
 
 role("EPSILON (Publicis Groupe)", "Software Engineer I \u2013 Data &amp; ML", "Bengaluru, India | Aug 2023 \u2013 Dec 2025")
 bullets([
-    "Designed and implemented comprehensive <b>Data Quality</b> framework for <b>Prospect</b> project, incorporating "
-    "automated discrepancy detection and real-time alerting mechanisms to ensure data integrity and compliance.",
-    "Constructed scalable <b>ETL/ELT</b> data solutions processing <b>150+ billion records daily</b> into data lakes "
-    "and warehouses using <b>Spark</b>; developed ML models enhancing decision-making and resulting in a "
+    "Designed and implemented comprehensive Data Quality framework for Prospect project, incorporating automated "
+    "discrepancy detection and real-time alerting mechanisms to ensure data integrity and compliance.",
+    "Constructed scalable ETL/ELT data solutions processing <b>150+ billion records daily</b> into data lakes and "
+    "warehouses using Spark; developed ML models enhancing decision-making and resulting in a "
     "<b>25% boost in quarterly revenue</b>.",
     "Optimized and tuned Spark jobs for large-scale datasets (<b>30+ TB</b>), implementing performance best practices "
     "and reducing infrastructure costs by <b>46%</b>.",
-    "Collaborated with cross-functional teams to establish data governance standards and implement "
-    "<b>CI/CD pipelines</b> for automated data processing workflows.",
+    "Collaborated with cross-functional teams to establish data governance standards and implement CI/CD pipelines "
+    "for automated data processing workflows.",
     "Built end-to-end data pipelines encompassing ingestion, ETL, data archiving, warehousing, and reporting "
-    "automation using <b>Apache Spark</b> on <b>Databricks Delta</b> tables.",
+    "automation using Apache Spark on Databricks Delta tables.",
     "Collaborated with solution architects and business stakeholders to design and implement complex ML models for "
     "predictive analytics and BI solutions.",
 ])
